@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="DummyJSON API Tests" tests="6" time="1.349">
+  <testsuite name="GET single post" id="8a319f3b-53ac-4667-8c0b-1928d135fbf8" timestamp="2026-11-30T15:28:49.019Z" tests="4" failures="0" errors="0" time="0.442">
+    <testcase name="Response time is under 3 seconds" time="0.442" classname="GetSinglePost"/>
+    <testcase name="Status code is 200" time="0.442" classname="GetSinglePost"/>
+    <testcase name="Response matches post schema" time="0.442" classname="GetSinglePost"/>
+    <testcase name="Post id is 1" time="0.442" classname="GetSinglePost"/>
+  </testsuite>
+  <testsuite name="GET list of posts" id="55dd27c1-a9e3-40c0-8c43-4316bd3cdf10" timestamp="2026-11-30T15:28:49.019Z" tests="4" failures="0" errors="0" time="0.131">
+    <testcase name="Response time is under 3 seconds" time="0.131" classname="GetListOfPosts"/>
+    <testcase name="Status code is 200" time="0.131" classname="GetListOfPosts"/>
+    <testcase name="Response matches posts list schema" time="0.131" classname="GetListOfPosts"/>
+    <testcase name="Returns 10 posts because limit=10" time="0.131" classname="GetListOfPosts"/>
+  </testsuite>
+  <testsuite name="GET single user" id="c0e017ba-feef-49cb-890a-32e541d0572a" timestamp="2026-11-30T15:28:49.019Z" tests="4" failures="0" errors="0" time="0.193">
+    <testcase name="Response time is under 3 seconds" time="0.193" classname="GetSingleUser"/>
+    <testcase name="Status code is 200" time="0.193" classname="GetSingleUser"/>
+    <testcase name="Response matches user schema" time="0.193" classname="GetSingleUser"/>
+    <testcase name="User id is 1" time="0.193" classname="GetSingleUser"/>
+  </testsuite>
+  <testsuite name="GET comments of a post" id="e334acb7-f8cc-42f1-98e1-7e244335a988" timestamp="2026-11-30T15:28:49.019Z" tests="4" failures="0" errors="0" time="0.183">
+    <testcase name="Response time is under 3 seconds" time="0.183" classname="GetCommentsOfAPost"/>
+    <testcase name="Status code is 200" time="0.183" classname="GetCommentsOfAPost"/>
+    <testcase name="Response matches comments schema" time="0.183" classname="GetCommentsOfAPost"/>
+    <testcase name="Every comment belongs to post 1" time="0.183" classname="GetCommentsOfAPost"/>
+  </testsuite>
+  <testsuite name="POST create a post" id="69f47db4-e064-4dcb-8b16-43d73739b385" timestamp="2026-11-30T15:28:49.019Z" tests="4" failures="0" errors="0" time="0.262">
+    <testcase name="Response time is under 3 seconds" time="0.262" classname="PostCreateAPost"/>
+    <testcase name="Status code is 201" time="0.262" classname="PostCreateAPost"/>
+    <testcase name="Response matches created post schema" time="0.262" classname="PostCreateAPost"/>
+    <testcase name="Response has the title I sent" time="0.262" classname="PostCreateAPost"/>
+  </testsuite>
+  <testsuite name="GET post that does not exist" id="d67704e0-5b23-4917-8121-1e3e52e32fc6" timestamp="2026-11-30T15:28:49.019Z" tests="3" failures="0" errors="0" time="0.138">
+    <testcase name="Response time is under 3 seconds" time="0.138" classname="GetPostThatDoesNotExist"/>
+    <testcase name="Status code is 404" time="0.138" classname="GetPostThatDoesNotExist"/>
+    <testcase name="Error message says the post was not found" time="0.138" classname="GetPostThatDoesNotExist"/>
+  </testsuite>
+</testsuites>

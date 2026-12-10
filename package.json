@@ -1,0 +1,14 @@
+{
+  "name": "run-it-from-the-command-line",
+  "version": "1.0.0",
+  "description": "DummyJSON API tests with JSON Schema validation, run from the terminal with Newman",
+  "private": true,
+  "scripts": {
+    "pretest": "node scripts/add-schemas-to-collection.js",
+    "test": "newman run collection/dummyjson-api-tests.postman_collection.json --reporters cli,junit,htmlextra --reporter-junit-export reports/junit-report.xml --reporter-htmlextra-export reports/report.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

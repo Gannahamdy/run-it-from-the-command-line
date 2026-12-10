@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Comments of a post",
+  "type": "object",
+  "required": ["comments", "total", "skip", "limit"],
+  "properties": {
+    "comments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "postId", "likes", "user"],
+        "properties": {
+          "id": { "type": "integer" },
+          "body": { "type": "string" },
+          "postId": { "type": "integer" },
+          "likes": { "type": "integer" },
+          "user": {
+            "type": "object",
+            "required": ["id", "username", "fullName"],
+            "properties": {
+              "id": { "type": "integer" },
+              "username": { "type": "string" },
+              "fullName": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "total": { "type": "integer" },
+    "skip": { "type": "integer" },
+    "limit": { "type": "integer" }
+  }
+}

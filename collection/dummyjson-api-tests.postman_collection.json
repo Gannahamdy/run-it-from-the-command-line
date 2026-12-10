@@ -1,0 +1,298 @@
+{
+  "info": {
+    "name": "DummyJSON API Tests",
+    "description": "Practice collection: 5 responses checked with JSON Schema, run from the terminal with Newman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Response time is under 3 seconds\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "GET single post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response matches post schema\", function () {",
+              "    const schema = JSON.parse(pm.collectionVariables.get(\"postSchema\"));",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "",
+              "pm.test(\"Post id is 1\", function () {",
+              "    pm.expect(pm.response.json().id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "GET list of posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response matches posts list schema\", function () {",
+              "    const schema = JSON.parse(pm.collectionVariables.get(\"postsListSchema\"));",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "",
+              "pm.test(\"Returns 10 posts because limit=10\", function () {",
+              "    pm.expect(pm.response.json().posts).to.have.lengthOf(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?limit=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET single user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response matches user schema\", function () {",
+              "    const schema = JSON.parse(pm.collectionVariables.get(\"userSchema\"));",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "",
+              "pm.test(\"User id is 1\", function () {",
+              "    pm.expect(pm.response.json().id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "1"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "GET comments of a post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response matches comments schema\", function () {",
+              "    const schema = JSON.parse(pm.collectionVariables.get(\"commentsSchema\"));",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "",
+              "pm.test(\"Every comment belongs to post 1\", function () {",
+              "    pm.response.json().comments.forEach(function (comment) {",
+              "        pm.expect(comment.postId).to.eql(1);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1/comments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1",
+            "comments"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST create a post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response matches created post schema\", function () {",
+              "    const schema = JSON.parse(pm.collectionVariables.get(\"createdPostSchema\"));",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});",
+              "",
+              "pm.test(\"Response has the title I sent\", function () {",
+              "    pm.expect(pm.response.json().title).to.eql(\"My first post\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"My first post\",\n  \"body\": \"Hello from Newman\",\n  \"userId\": 5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/add",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "add"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET post that does not exist",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Error message says the post was not found\", function () {",
+              "    pm.expect(pm.response.json().message).to.eql(\"Post with id '9999' not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "9999"
+          ],
+          "query": []
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://dummyjson.com"
+    },
+    {
+      "key": "postSchema",
+      "value": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Single post\",\"type\":\"object\",\"required\":[\"id\",\"title\",\"body\",\"tags\",\"reactions\",\"views\",\"userId\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"title\":{\"type\":\"string\",\"minLength\":1},\"body\":{\"type\":\"string\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"reactions\":{\"type\":\"object\",\"required\":[\"likes\",\"dislikes\"],\"properties\":{\"likes\":{\"type\":\"integer\",\"minimum\":0},\"dislikes\":{\"type\":\"integer\",\"minimum\":0}}},\"views\":{\"type\":\"integer\",\"minimum\":0},\"userId\":{\"type\":\"integer\"}}}"
+    },
+    {
+      "key": "postsListSchema",
+      "value": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"List of posts\",\"type\":\"object\",\"required\":[\"posts\",\"total\",\"skip\",\"limit\"],\"properties\":{\"posts\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"title\",\"body\",\"tags\",\"reactions\",\"views\",\"userId\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"title\":{\"type\":\"string\"},\"body\":{\"type\":\"string\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"reactions\":{\"type\":\"object\",\"required\":[\"likes\",\"dislikes\"],\"properties\":{\"likes\":{\"type\":\"integer\"},\"dislikes\":{\"type\":\"integer\"}}},\"views\":{\"type\":\"integer\"},\"userId\":{\"type\":\"integer\"}}}},\"total\":{\"type\":\"integer\"},\"skip\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"}}}"
+    },
+    {
+      "key": "userSchema",
+      "value": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Single user (only the fields I use)\",\"type\":\"object\",\"required\":[\"id\",\"firstName\",\"lastName\",\"age\",\"email\",\"username\",\"address\",\"company\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"firstName\":{\"type\":\"string\"},\"lastName\":{\"type\":\"string\"},\"age\":{\"type\":\"integer\",\"minimum\":0},\"email\":{\"type\":\"string\",\"pattern\":\"^[^@\\\\s]+@[^@\\\\s]+\\\\.[^@\\\\s]+$\"},\"username\":{\"type\":\"string\"},\"address\":{\"type\":\"object\",\"required\":[\"address\",\"city\",\"postalCode\",\"coordinates\",\"country\"],\"properties\":{\"address\":{\"type\":\"string\"},\"city\":{\"type\":\"string\"},\"postalCode\":{\"type\":\"string\"},\"coordinates\":{\"type\":\"object\",\"required\":[\"lat\",\"lng\"],\"properties\":{\"lat\":{\"type\":\"number\"},\"lng\":{\"type\":\"number\"}}},\"country\":{\"type\":\"string\"}}},\"company\":{\"type\":\"object\",\"required\":[\"name\",\"title\",\"department\"],\"properties\":{\"name\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"department\":{\"type\":\"string\"}}}}}"
+    },
+    {
+      "key": "commentsSchema",
+      "value": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Comments of a post\",\"type\":\"object\",\"required\":[\"comments\",\"total\",\"skip\",\"limit\"],\"properties\":{\"comments\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"required\":[\"id\",\"body\",\"postId\",\"likes\",\"user\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"body\":{\"type\":\"string\"},\"postId\":{\"type\":\"integer\"},\"likes\":{\"type\":\"integer\"},\"user\":{\"type\":\"object\",\"required\":[\"id\",\"username\",\"fullName\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"username\":{\"type\":\"string\"},\"fullName\":{\"type\":\"string\"}}}}}},\"total\":{\"type\":\"integer\"},\"skip\":{\"type\":\"integer\"},\"limit\":{\"type\":\"integer\"}}}"
+    },
+    {
+      "key": "createdPostSchema",
+      "value": "{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"title\":\"Post returned after POST /posts/add\",\"type\":\"object\",\"required\":[\"id\",\"title\",\"body\",\"userId\"],\"properties\":{\"id\":{\"type\":\"integer\"},\"title\":{\"type\":\"string\"},\"body\":{\"type\":\"string\"},\"userId\":{\"type\":\"integer\"}},\"additionalProperties\":false}"
+    }
+  ]
+}
